@@ -6,7 +6,7 @@
     <title>Dr. Jocelino Lemes Soares - Odontologia Especializada</title>
     
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233182CE'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H15v-1.5h1.5v-1H15v-1.5h1.5v-1H15V10h1.5V8.5h-3V10h1.5v1h-1.5v1.5h1.5v1h-1.5V15h-3v-1.5H9v1H7.5V15H6v-2.5h1.5v-1H6V10h1.5V8.5H6V7h4.5v1.5H9v1h1.5v1H9v1.5h1.5V13H12v3h4.5v-2.5z'/%3E%3C/svg%3E" type="image/svg+xml">
+    <link rel="icon" href="logo.png" type="image/png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +46,16 @@
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
             color: var(--text-dark);
+        }
+
+        /* Title Decorator */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 0.75rem auto 0;
         }
         
         .text-shadow {
@@ -90,11 +100,23 @@
         }
         
         .bg-gradient-custom {
-            background-image: linear-gradient(to bottom, var(--bg-light) 0%, var(--secondary) 100%);
+            background-image: linear-gradient(to bottom, var(--secondary) 0%, var(--bg-light) 100%);
         }
 
         .btn-cta {
             background-image: linear-gradient(to right, #2b6cb0 0%, #3182CE 100%) !important;
+        }
+
+        .btn-white {
+            background-image: none;
+            background-color: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+        }
+        .btn-white:hover {
+            background-color: #F0F4F8; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.15);
         }
 
         /* Navbar Fixa */
@@ -121,11 +143,6 @@
             from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Logo Icon */
-        .logo-icon {
-            color: var(--primary);
-        }
         
         /* Map Container */
         #map {
@@ -142,7 +159,7 @@
     <header class="w-full">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#" class="logo-link text-xl font-bold flex items-center gap-2" data-page="home">
-                 <svg class="logo-icon h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H15v-1.5h1.5v-1H15v-1.5h1.5v-1H15V10h1.5V8.5h-3V10h1.5v1h-1.5v1.5h1.5v1h-1.5V15h-3v-1.5H9v1H7.5V15H6v-2.5h1.5v-1H6V10h1.5V8.5H6V7h4.5v1.5H9v1h1.5v1H9v1.5h1.5V13H12v3h4.5v-2.5z"/></svg>
+                 <img src="logo.png" alt="Logo da Clínica Dr. Jocelino L. Soares" class="h-10">
                 Dr. Jocelino L. Soares
             </a>
             <div class="hidden md:flex items-center space-x-8">
@@ -150,7 +167,7 @@
                 <a href="#" class="nav-link text-gray-600 hover:text-primary transition" data-page="treatments">Tratamentos</a>
                 <a href="#" class="nav-link text-gray-600 hover:text-primary transition" data-page="about">Sobre</a>
                 <a href="#" class="nav-link text-gray-600 hover:text-primary transition" data-page="faq">Dúvidas</a>
-                <a href="#" class="nav-link btn text-sm" data-page="appointment">Agendar Avaliação</a>
+                <a href="#" class="nav-link btn text-sm" data-page="contact">Contato</a>
             </div>
             <div class="md:hidden">
                 <button id="mobile-menu-button">
@@ -164,29 +181,37 @@
             <a href="#" class="nav-link text-gray-600 hover:text-primary transition w-full text-center py-2" data-page="treatments">Tratamentos</a>
             <a href="#" class="nav-link text-gray-600 hover:text-primary transition w-full text-center py-2" data-page="about">Sobre</a>
             <a href="#" class="nav-link text-gray-600 hover:text-primary transition w-full text-center py-2" data-page="faq">Dúvidas</a>
-            <a href="#" class="nav-link btn w-full mt-2" data-page="appointment">Agendar Avaliação</a>
+            <a href="#" class="nav-link btn w-full mt-2" data-page="contact">Contato</a>
         </div>
     </header>
 
     <main class="pt-20">
         <!-- PÁGINA INICIAL -->
         <section id="home-page" class="page active">
-            <!-- Hero -->
+             <!-- Hero -->
             <div class="bg-gradient-custom">
-                <div class="container mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
-                    <div class="text-center md:text-left">
-                        <h1 class="text-4xl md:text-5xl font-bold leading-tight">
-                            Seu <span class="text-primary">Sorriso</span>, Nossa Prioridade.
-                        </h1>
-                        <p class="mt-4 text-lg text-text-light max-w-lg mx-auto md:mx-0">
-                            Oferecemos tratamentos odontológicos de ponta com atendimento humanizado. Recupere a confiança e a saúde do seu sorriso.
-                        </p>
-                        <div class="mt-8">
-                             <a href="#" class="btn btn-lg nav-link" data-page="appointment">Agende sua Avaliação</a>
+                <div class="container mx-auto grid md:grid-cols-2 items-center gap-x-12 px-6 pt-12 md:pt-0">
+                    <!-- Left Column: Text -->
+                    <div class="py-12 md:py-24 text-center md:text-left">
+                        <div class="max-w-lg mx-auto md:mx-0">
+                            <h1 class="text-4xl md:text-5xl font-bold leading-tight text-text-dark">
+                                Seu <span class="text-primary">Sorriso</span>,<br>Nossa Prioridade.
+                            </h1>
+                            <p class="mt-6 text-lg text-text-light">
+                                Oferecemos tratamentos odontológicos de ponta com atendimento humanizado. Recupere a confiança e a saúde do seu sorriso.
+                            </p>
+                            <div class="mt-8">
+                                <a href="#" class="btn btn-white btn-lg nav-link" data-page="contact">Agende sua Avaliação</a>
+                            </div>
+                            <div class="mt-10 border-t border-blue-200 pt-6">
+                                 <p class="text-xl font-bold text-text-dark">Dr. Jocelino L. Soares</p>
+                                 <p class="text-md text-text-dark">Especialista em Implantes Dentários</p>
+                            </div>
                         </div>
                     </div>
-                    <div>
-                        <img src="homeJussa.png" alt="Dr. Jocelino Lemes Soares em seu consultório" class="rounded-lg shadow-xl">
+                    <!-- Right Column: Image -->
+                    <div class="flex justify-center items-end h-full">
+                        <img src="homeJussa.png" alt="Dr. Jocelino Lemes Soares em seu consultório" class="w-auto max-w-full max-h-[70vh] md:max-h-[85vh]">
                     </div>
                 </div>
             </div>
@@ -194,7 +219,7 @@
             <!-- Destaques de Tratamentos -->
             <div class="py-20">
                 <div class="container mx-auto px-6">
-                    <h2 class="text-3xl md:text-4xl font-display text-center mb-4">Nossos Tratamentos</h2>
+                    <h2 class="text-3xl md:text-4xl font-display text-center mb-4 section-title">Nossos Tratamentos</h2>
                     <p class="text-center text-text-light mb-12 max-w-2xl mx-auto">Conheça alguns dos nossos principais serviços projetados para transformar o seu sorriso e melhorar sua qualidade de vida.</p>
                     <div id="featured-treatments" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                         <!-- Tratamentos em destaque serão inseridos aqui -->
@@ -202,19 +227,35 @@
                 </div>
             </div>
 
-            <!-- Depoimentos -->
-            <div class="bg-bg-light py-20">
+            <!-- Casos em Destaque (Instagram Feed) -->
+            <div class="py-20 bg-bg-light">
                 <div class="container mx-auto px-6">
-                    <h2 class="text-3xl md:text-4xl font-display text-center mb-12">O Que Nossos Pacientes Dizem</h2>
+                    <h2 class="text-3xl md:text-4xl font-display text-center mb-4 section-title">Casos em Destaque</h2>
+                    <p class="text-center text-text-light mb-12 max-w-2xl mx-auto">Transformações reais realizadas pelo Dr. Jocelino Lemes.</p>
+                    <div id="featured-cases-list" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Casos do Instagram serão inseridos aqui -->
+                    </div>
+                    <div class="text-center mt-12">
+                        <a href="https://www.instagram.com/dr.jocelinolemes/" target="_blank" class="btn btn-outline">
+                            Ver Mais Casos no Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimentos -->
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-3xl md:text-4xl font-display text-center mb-12 section-title">O Que Nossos Pacientes Dizem</h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <!-- Depoimento 1 -->
                         <div class="bg-white p-8 rounded-lg shadow-md text-center">
-                            <p class="text-text-light italic">"O Dr. Jocelino e sua equipe são incríveis! Tive meu sorriso completamente transformado com os implantes. Atendimento nota mil, super atenciosos. Recomendo de olhos fechados!"</p>
+                            <p class="text-text-light italic">"O Dr. Jocelino e sua equipe são incríveis! Tive meu sorriso completamente transformado com os implantes. Atendimento nota mil. Recomendo de olhos fechados!"</p>
                             <p class="font-semibold text-text-dark mt-4">- Maria S.</p>
                         </div>
                         <!-- Depoimento 2 -->
                         <div class="bg-white p-8 rounded-lg shadow-md text-center">
-                            <p class="text-text-light italic">"Tinha muito medo de dentista, mas o Dr. Jocelino me passou uma tranquilidade enorme. Fiz o clareamento e o resultado ficou melhor do que eu esperava. Estou muito mais confiante!"</p>
+                            <p class="text-text-light italic">"Tinha muito medo de dentista, mas o Dr. Jocelino me passou uma tranquilidade enorme. O resultado ficou melhor do que eu esperava. Estou muito mais confiante!"</p>
                             <p class="font-semibold text-text-dark mt-4">- João P.</p>
                         </div>
                         <!-- Depoimento 3 -->
@@ -227,33 +268,111 @@
             </div>
 
              <!-- CALL TO ACTION BANNER -->
-            <section class="bg-gradient-custom">
+             <section class="bg-gradient-to-t from-blue-200 to-bg-light">
                 <div class="container mx-auto px-6 py-16 text-center">
                     <h2 class="text-3xl font-bold text-text-dark">Pronto para transformar seu sorriso?</h2>
                     <p class="mt-4 mb-8 max-w-2xl mx-auto text-text-light">Não adie mais sua saúde bucal e autoestima. Agende sua avaliação hoje mesmo e dê o primeiro passo para uma vida com mais confiança.</p>
-                    <a href="#" class="btn btn-cta nav-link text-lg" data-page="appointment">Agendar Avaliação Agora</a>
+                    <a href="#" class="btn btn-cta nav-link text-lg" data-page="contact">Agendar Avaliação Agora</a>
                 </div>
             </section>
         </section>
 
-        <!-- PÁGINA DE TRATAMENTOS -->
-        <section id="treatments-page" class="page container mx-auto px-6 py-20">
-            <h2 class="text-4xl font-display text-center mb-12">Todos os Tratamentos</h2>
-            <div id="treatments-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Lista de tratamentos será inserida aqui -->
+        <!-- PÁGINA DE TRATAMENTOS UNIFICADA -->
+        <section id="treatments-page" class="page bg-bg-light">
+            
+            <!-- Seção de Implantes -->
+            <div id="implants-section" class="container mx-auto px-6 py-20">
+                <!-- Intro Section -->
+                <div class="text-center max-w-4xl mx-auto">
+                    <h2 class="text-4xl font-display text-center mb-4 section-title">Soluções Personalizadas em Implantes Dentários</h2>
+                    <p class="text-text-light mb-6">Na clínica do Dr. Jocelino Lemes Soares, oferecemos uma ampla gama de tratamentos com foco em implantes dentários, utilizando as técnicas mais avançadas e materiais de alta qualidade.</p>
+                    <p class="text-text-light mb-12">Cada tratamento é personalizado de acordo com as necessidades específicas de cada paciente, garantindo resultados estéticos e funcionais excepcionais. Conheça abaixo nossas principais especialidades e descubra a solução ideal para o seu caso.</p>
+                </div>
+
+                <!-- Treatments Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-primary transform hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold mb-3">Implantes Unitários</h3>
+                        <p class="text-text-light mb-4 h-24">Solução ideal para substituir um único dente perdido, devolvendo estética e função mastigatória sem comprometer os dentes vizinhos.</p>
+                        <ul class="space-y-3 text-left text-text-light">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Aparência natural</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Preservação do osso</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Alta durabilidade</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Procedimento minimamente invasivo</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-primary transform hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold mb-3">Implantes Múltiplos</h3>
+                        <p class="text-text-light mb-4 h-24">Quando há perda de vários dentes, os implantes múltiplos oferecem uma solução fixa e confortável, evitando o uso de próteses removíveis.</p>
+                        <ul class="space-y-3 text-left text-text-light">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Restauração de vários dentes</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Manutenção da estrutura facial</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Melhora na mastigação</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Conforto superior às próteses</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-primary transform hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold mb-3">Implantes Zigomáticos</h3>
+                        <p class="text-text-light mb-4 h-24">Técnica avançada para pacientes com perda óssea severa na maxila, utilizando o osso zigomático como ancoragem para os implantes.</p>
+                        <ul class="space-y-3 text-left text-text-light">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Alternativa aos enxertos ósseos</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Solução para casos complexos</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Menor tempo de tratamento</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Alta taxa de sucesso</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-primary transform hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold mb-3">Enxertos Ósseos</h3>
+                        <p class="text-text-light mb-4 h-24">Procedimento para recuperar volume ósseo em áreas com reabsorção, criando base adequada para a colocação de implantes dentários.</p>
+                        <ul class="space-y-3 text-left text-text-light">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Reconstrução óssea</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Viabiliza implantes em casos de perda</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Técnicas minimamente invasivas</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Materiais biocompatíveis</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-primary transform hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold mb-3">Protocolo Total</h3>
+                        <p class="text-text-light mb-4 h-24">Reabilitação completa da arcada com prótese fixa sobre implantes, ideal para pacientes com perda total ou quase total dos dentes.</p>
+                        <ul class="space-y-3 text-left text-text-light">
+                           <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Reabilitação completa em menos tempo</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Função mastigatória restaurada</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Estética natural</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Conforto e segurança</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-t-4 border-primary transform hover:-translate-y-2 transition-transform duration-300">
+                        <h3 class="text-2xl font-bold mb-3">Próteses sobre Implantes</h3>
+                        <p class="text-text-light mb-4 h-24">Coroas, pontes e próteses fixadas sobre implantes, oferecendo resultados superiores às próteses convencionais.</p>
+                        <ul class="space-y-3 text-left text-text-light">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Materiais de alta qualidade</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Personalização estética</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Resistência e durabilidade</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Manutenção simples</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Outros Tratamentos -->
+            <div id="other-treatments-section" class="bg-white">
+                <div class="container mx-auto px-6 py-20">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <h2 class="text-4xl font-display text-center mb-4 section-title">Soluções Odontológicas Completas</h2>
+                        <p class="text-text-light mb-12">Além da nossa especialidade em implantes, oferecemos uma gama completa de tratamentos para cuidar da sua saúde bucal e da estética do seu sorriso com a mesma excelência e atenção aos detalhes.</p>
+                    </div>
+                    <div id="treatments-list" class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <!-- Conteúdo dos tratamentos será inserido aqui pelo JS -->
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- PÁGINA DE DETALHE DO TRATAMENTO -->
-        <section id="treatment-detail-page" class="page container mx-auto px-6 py-20">
-             <!-- Detalhes do tratamento serão inseridos aqui -->
-        </section>
-        
         <!-- PÁGINA SOBRE -->
         <section id="about-page" class="page container mx-auto px-6 py-20">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                     <img src="sobreJussa.png" alt="Dr. Jocelino Lemes Soares" class="rounded-lg shadow-xl w-full">
+                     <img src="sobreJussa.png" alt="Dr. Jocelino Lemes Soares" class="w-full">
                 </div>
                 <div>
                     <h2 class="text-4xl font-display mb-4">Dr. Jocelino Lemes Soares</h2>
@@ -274,9 +393,9 @@
             </div>
         </section>
 
-        <!-- PÁGINA DE DÚVIDAS (FAQ) -->
+        <!-- PÁGINA DE DÚVIDAS (FAQ GERAL) -->
         <section id="faq-page" class="page container mx-auto px-6 py-20">
-            <h2 class="text-4xl font-display text-center mb-12">Perguntas Frequentes</h2>
+            <h2 class="text-4xl font-display text-center mb-12 section-title">Perguntas Frequentes</h2>
             <div class="max-w-3xl mx-auto space-y-8">
                 <!-- FAQ Item 1 -->
                 <details class="bg-white p-4 rounded-lg shadow-sm cursor-pointer">
@@ -301,9 +420,9 @@
             </div>
         </section>
 
-        <!-- PÁGINA DE AGENDAMENTO -->
-        <section id="appointment-page" class="page container mx-auto px-6 py-20 min-h-[70vh]">
-            <h2 class="text-4xl font-display text-center mb-12">Agendar Avaliação</h2>
+        <!-- PÁGINA DE CONTATO E AGENDAMENTO -->
+        <section id="contact-page" class="page container mx-auto px-6 py-20 min-h-[70vh]">
+            <h2 class="text-4xl font-display text-center mb-12 section-title">Contato e Agendamento</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div class="bg-white p-8 sm:p-10 rounded-lg shadow-lg">
                     <div id="appointment-content">
@@ -311,26 +430,57 @@
                     </div>
                 </div>
                 <div>
-                    <h3 class="text-2xl font-display text-center lg:text-left mb-6">Nossas Unidades</h3>
+                    <h3 class="text-2xl font-display text-center lg:text-left mb-6">Nossa Localização</h3>
                     <div id="map"></div>
-                    <p class="text-sm text-center text-text-light mt-4">Navegue no mapa para ver nossas localizações em Cosmópolis e Rio de Janeiro.</p>
+                    <p class="text-sm text-center text-text-light mt-4">Rua Dr. Moacir do Amaral, nº 131, Jardim Bela Vista, Cosmópolis - SP</p>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-gray-800 text-white mt-0 py-10">
-        <div class="container mx-auto px-6 text-center">
-            <p>&copy; 2025 Dr. Jocelino Lemes Soares. Todos os direitos reservados.</p>
-            <p class="text-sm text-gray-400 mt-2">Endereço Principal: Rua Exemplo, 123 - Centro, Cosmópolis - SP</p>
-            <div class="flex justify-center gap-6 mt-4">
-                <a href="https://www.instagram.com/dr.jocelinolemes/" target="_blank" class="text-gray-400 hover:text-white transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                </a>
-                <a href="https://www.facebook.com/Dr.jocelinolemes/?locale=pt_BR" target="_blank" class="text-gray-400 hover:text-white transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-                </a>
+    <footer class="bg-gray-800 text-white mt-0 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+                <!-- Coluna 1: Sobre -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Dr. Jocelino Lemes Soares</h3>
+                    <p class="text-gray-400">Especialista em Implantes Dentários, dedicado a transformar sorrisos e vidas com técnicas avançadas e atendimento humanizado.</p>
+                </div>
+                <!-- Coluna 2: Links Rápidos -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Links Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white transition" data-page="home">Início</a></li>
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white transition" data-page="about">Sobre</a></li>
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white transition" data-page="treatments">Tratamentos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Casos Clínicos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white transition" data-page="contact">Contato</a></li>
+                    </ul>
+                </div>
+                <!-- Coluna 3: Contato -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contato</h3>
+                    <div class="text-gray-400 space-y-2">
+                        <p><strong>Endereço:</strong> Rua Dr. Moacir do Amaral, nº 131, Jardim Bela Vista, Cosmópolis - SP</p>
+                        <p><strong>Telefone:</strong> (19) 3812-2444</p>
+                        <p><strong>WhatsApp:</strong> (19) 3812-2444</p>
+                        <p><strong>Email:</strong> contato@drjocelinolemes.com.br</p>
+                        <p><strong>Horário:</strong> Segunda a Sexta, 8h às 18h</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-center">
+                <p class="text-sm text-gray-500">&copy; 2025 Dr. Jocelino Lemes Soares. Todos os direitos reservados.</p>
+                <div class="flex justify-center gap-6 mt-4 md:mt-0">
+                    <a href="https://www.instagram.com/dr.jocelinolemes/" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.facebook.com/Dr.jocelinolemes/?locale=pt_BR" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </footer>
@@ -338,83 +488,70 @@
     <script>
     document.addEventListener('DOMContentLoaded', () => {
 
-        // --- DADOS DOS TRATAMENTOS ---
-        const treatments = [
+        // --- DADOS ---
+        const allTreatments = [
             {
-                id: 1,
-                name: "Clareamento Dental",
-                category: "Estética",
-                image: "clareamento.png",
-                description: "O clareamento dental a laser remove manchas e devolve a cor natural dos dentes, proporcionando um sorriso mais branco e radiante de forma rápida e segura.",
-                featured: true,
+                id: 1, name: "Clareamento Dental", category: "Estética", image: "clareamento.png", image_detail: "imgTratamentoClareamento.png", description: "O clareamento dental a laser remove manchas e devolve a cor natural dos dentes, proporcionando um sorriso mais branco e radiante de forma rápida e segura.", featured: true, benefits: ["Sorriso mais branco", "Procedimento rápido", "Seguro e eficaz", "Melhora a autoestima"]
             },
             {
-                id: 2,
-                name: "Implantes Dentários",
-                category: "Reabilitação",
-                image: "https://images.pexels.com/photos/8942247/pexels-photo-8942247.jpeg?auto=compress&cs=tinysrgb&w=600",
-                description: "Substitua dentes perdidos com implantes de titânio que funcionam como raízes artificiais, oferecendo uma base sólida e segura para coroas, pontes ou dentaduras.",
-                featured: true,
+                id: 2, name: "Implantes Dentários", category: "Reabilitação", image: "https://images.pexels.com/photos/8942247/pexels-photo-8942247.jpeg?auto=compress&cs=tinysrgb&w=600", description: "Substitua dentes perdidos com implantes de titânio que funcionam como raízes artificiais.", featured: true
             },
             {
-                id: 3,
-                name: "Ortodontia (Aparelhos)",
-                category: "Estética",
-                image: "https://images.pexels.com/photos/7862599/pexels-photo-7862599.jpeg?auto=compress&cs=tinysrgb&w=600",
-                description: "Corrija o alinhamento dos dentes e da mandíbula com aparelhos modernos, incluindo opções estéticas como os alinhadores invisíveis, para um sorriso harmonioso e saudável.",
-                featured: true,
+                id: 3, name: "Ortodontia (Aparelhos)", category: "Estética", image: "https://images.pexels.com/photos/7862599/pexels-photo-7862599.jpeg?auto=compress&cs=tinysrgb&w=600", image_detail: "imgTratamentoOrtodontia.png", description: "Corrija o alinhamento dos dentes e da mandíbula com aparelhos modernos, incluindo opções estéticas como os alinhadores invisíveis.", featured: true, benefits: ["Dentes alinhados", "Melhora a mordida", "Facilita a higienização", "Opções estéticas"]
             },
             {
-                id: 4,
-                name: "Lentes de Contato Dental",
-                category: "Estética",
-                image: "https://images.pexels.com/photos/4269700/pexels-photo-4269700.jpeg?auto=compress&cs=tinysrgb&w=600",
-                description: "Lâminas de porcelana ultrafinas aplicadas sobre os dentes para corrigir imperfeições de cor, formato, tamanho ou alinhamento, resultando em um sorriso perfeito.",
-                featured: false,
+                id: 4, name: "Lentes de Contato Dental", category: "Estética", image: "https://images.pexels.com/photos/4269700/pexels-photo-4269700.jpeg?auto=compress&cs=tinysrgb&w=600", image_detail: "imgTratamentoLentes.png", description: "Lâminas de porcelana ultrafinas aplicadas sobre os dentes para corrigir imperfeições de cor, formato, tamanho ou alinhamento.", featured: false, benefits: ["Correção de imperfeições", "Sorriso harmônico", "Alta durabilidade", "Mínimo desgaste dental"]
             },
             {
-                id: 5,
-                name: "Profilaxia (Limpeza)",
-                category: "Prevenção",
-                image: "profilaxia.png",
-                description: "Limpeza profissional profunda que remove placa bacteriana e tártaro, prevenindo cáries, gengivite e outras doenças bucais, mantendo seu sorriso saudável.",
-                featured: false,
+                id: 5, name: "Profilaxia (Limpeza)", category: "Prevenção", image: "profilaxia.png", image_detail: "imgTratamentoProfilaxia.png", description: "Limpeza profissional profunda que remove placa bacteriana e tártaro, prevenindo cáries, gengivite e outras doenças bucais.", featured: false, benefits: ["Prevenção de cáries", "Saúde gengival", "Hálito fresco", "Dentes mais brilhantes"]
             },
              {
-                id: 6,
-                name: "Endodontia (Canal)",
-                category: "Clínico Geral",
-                image: "https://images.pexels.com/photos/6628960/pexels-photo-6628960.jpeg?auto=compress&cs=tinysrgb&w=600",
-                description: "Tratamento para salvar um dente cuja polpa está inflamada ou infectada, removendo o tecido danificado, limpando e selando o canal para evitar a extração.",
-                featured: false,
+                id: 6, name: "Endodontia (Canal)", category: "Clínico Geral", image: "https://images.pexels.com/photos/6628960/pexels-photo-6628960.jpeg?auto=compress&cs=tinysrgb&w=600", image_detail: "imgTratamentoEndodontia.png", description: "Tratamento para salvar um dente cuja polpa está inflamada ou infectada, removendo o tecido danificado, limpando e selando o canal para evitar a extração.", featured: false, benefits: ["Salva o dente natural", "Alívio da dor", "Evita extração", "Restauração da função"]
             },
+        ];
+
+        const featuredCases = [
+            { user: "dr.jocelinolemes e harmonizaconsultorio.odonto", location: "Pacific, Attenborough", videoSrc: "https://videos.pexels.com/video-files/8024113/8024113-uhd_2560_1440_25fps.mp4", title: "Transformação Completa do Sorriso", description: "Paciente com problemas dentários graves e dificuldades sociais. Tratamento com implantes dentários resultou em uma transformação maravilhosa do sorriso.", tag: "Protocolo de Branemark", link: "https://www.instagram.com/p/C2n_0Y_r-a_/" },
+            { user: "dr.jocelinolemes e harmonizaconsultorio.odonto", location: "Pacific, Attenborough", videoSrc: "https://videos.pexels.com/video-files/5993959/5993959-hd_1920_1080_25fps.mp4", title: "Transformações que Vão Além da Superfície", description: "Não se trata apenas de implantes ou de uma nova estética. É sobre resgatar a autoestima, recuperar a alegria de viver e a confiança que todos nós merecemos.", tag: "Estética Dental", link: "https://www.instagram.com/p/C2j9-3_L2_V/" }
         ];
 
         const whatsappIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="inline-block" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.521.074-.792.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.289.173-1.413z"/></svg>`;
 
         // --- GLOBAL VARIABLES ---
         const pages = document.querySelectorAll('.page');
-        const WHATSAPP_NUMBER = "5511999998888"; // SUBSTITUIR PELO NÚMERO REAL
+        const WHATSAPP_NUMBER = "551938122444"; 
         let mapInstance = null; // To hold the map instance
 
         // --- INITIALIZATION ---
         const init = () => {
             renderFeaturedTreatments();
+            renderTreatmentsList();
+            renderFeaturedCases();
             navigateTo('home');
             rebindNavLinks();
         };
 
         // --- ROUTING & NAVIGATION ---
-        const navigateTo = (pageId, param = null) => {
+        const navigateTo = (pageId, param = null, anchor = null) => {
             pages.forEach(page => page.classList.remove('active'));
             const targetPage = document.getElementById(`${pageId}-page`);
             if (targetPage) {
                 targetPage.classList.add('active');
-                window.scrollTo(0, 0);
-
-                if (pageId === 'treatments') renderTreatmentsList();
-                if (pageId === 'treatment-detail') renderTreatmentDetail(param);
-                if (pageId === 'appointment') renderAppointmentPage(param);
+                
+                if (anchor) {
+                    setTimeout(() => {
+                        const anchorElement = document.getElementById(anchor);
+                        if (anchorElement) {
+                            anchorElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        } else {
+                            window.scrollTo(0, 0);
+                        }
+                    }, 100);
+                } else {
+                    window.scrollTo(0, 0);
+                }
+                
+                if (pageId === 'contact') renderAppointmentPage(param);
             }
         };
 
@@ -427,7 +564,9 @@
                     e.preventDefault();
                     const page = newLink.dataset.page;
                     const id = newLink.dataset.id;
-                    navigateTo(page, id);
+                    const anchor = newLink.dataset.anchor;
+
+                    navigateTo(page, id, anchor);
 
                     const mobileMenu = document.getElementById('mobile-menu');
                     if (!mobileMenu.classList.contains('hidden')) {
@@ -444,65 +583,86 @@
         });
 
         // --- CONTENT RENDERING ---
-        const createTreatmentCard = (treatment) => {
+        const createHomePageCard = (treatment) => {
+            const pageTarget = 'treatments';
+            const anchorTarget = treatment.id === 2 ? 'implants-section' : 'other-treatments-section';
             return `
                 <div class="border border-gray-200 rounded-lg p-4 flex flex-col text-center bg-white hover:border-primary transition duration-300 transform hover:-translate-y-1 hover:shadow-xl">
-                    <div class="cursor-pointer nav-link" data-page="treatment-detail" data-id="${treatment.id}">
+                    <div class="cursor-pointer nav-link" data-page="${pageTarget}" data-anchor="${anchorTarget}">
                         <img src="${treatment.image}" alt="${treatment.name}" class="w-full h-48 object-cover rounded-md mb-4">
                         <h3 class="text-xl font-medium flex-grow text-text-dark">${treatment.name}</h3>
                     </div>
-                    <p class="text-text-light my-4 text-sm flex-grow">${treatment.description.substring(0, 80)}...</p>
-                    <button class="btn btn-outline mt-auto nav-link" data-page="treatment-detail" data-id="${treatment.id}">Saiba Mais</button>
+                    <p class="text-text-light my-4 text-sm flex-grow">${treatment.description}</p>
+                    <button class="btn btn-outline mt-auto nav-link" data-page="${pageTarget}" data-anchor="${anchorTarget}">Saiba Mais</button>
                 </div>
             `;
         };
         
         const renderFeaturedTreatments = () => {
             const container = document.getElementById('featured-treatments');
-            const featured = treatments.filter(t => t.featured);
-            container.innerHTML = featured.map(createTreatmentCard).join('');
+            const featured = allTreatments.filter(t => t.featured);
+            container.innerHTML = featured.map(createHomePageCard).join('');
             rebindNavLinks();
         };
 
         const renderTreatmentsList = () => {
+            const otherTreatments = allTreatments.filter(t => t.id !== 2); 
             const container = document.getElementById('treatments-list');
-            container.innerHTML = treatments.map(createTreatmentCard).join('');
-            rebindNavLinks();
+            
+            container.innerHTML = otherTreatments.map(treatment => `
+                <div class="bg-white p-8 rounded-lg shadow-lg grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3">${treatment.name}</h3>
+                        <p class="text-text-light mb-4">${treatment.description}</p>
+                        <ul class="space-y-3 text-left text-text-light">
+                            ${treatment.benefits.map(benefit => `
+                                <li class="flex items-center">
+                                    <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    ${benefit}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="${treatment.image_detail}" alt="Imagem do tratamento ${treatment.name}" class="rounded-lg shadow-md w-full h-64 object-cover">
+                    </div>
+                </div>
+            `).join('');
         };
         
-        const renderTreatmentDetail = (treatmentId) => {
-            const container = document.getElementById('treatment-detail-page');
-            const treatment = treatments.find(t => t.id == treatmentId);
-
-            if (treatment) {
-                const whatsappMessage = encodeURIComponent(`Olá, gostaria de saber mais sobre o tratamento de ${treatment.name}.`);
-                container.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-                        <div>
-                            <img src="${treatment.image}" alt="${treatment.name}" class="w-full rounded-lg shadow-lg">
-                        </div>
-                        <div>
-                            <h2 class="text-4xl lg:text-5xl font-display mb-4">${treatment.name}</h2>
-                            <p class="text-text-light leading-relaxed mb-8 text-lg">${treatment.description}</p>
-                            <div class="flex flex-col sm:flex-row gap-4">
-                                <button class="btn nav-link" data-page="appointment" data-id="${treatment.id}">Agendar Avaliação</button>
-                                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}" target="_blank" class="btn btn-outline flex items-center justify-center gap-2">
-                                    ${whatsappIcon}
-                                    Tirar Dúvidas
-                                </a>
+        const renderFeaturedCases = () => {
+            const container = document.getElementById('featured-cases-list');
+            container.innerHTML = featuredCases.map(caseItem => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="p-4 flex justify-between items-center border-b">
+                        <div class="flex items-center">
+                            <img src="logo.png" alt="User" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <p class="font-semibold text-sm">${caseItem.user}</p>
+                                <p class="text-xs text-gray-500">${caseItem.location}</p>
                             </div>
                         </div>
+                        <a href="https://www.instagram.com/dr.jocelinolemes/" target="_blank" class="text-sm font-semibold text-primary">Ver perfil</a>
                     </div>
-                `;
-            } else {
-                container.innerHTML = `<p class="text-center">Tratamento não encontrado.</p>`;
-            }
-            rebindNavLinks();
+                    <video controls muted loop class="w-full h-64 object-cover">
+                        <source src="${caseItem.videoSrc}" type="video/mp4">
+                        Seu navegador não suporta vídeos.
+                    </video>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">${caseItem.title}</h3>
+                        <p class="text-text-light text-sm mb-4">${caseItem.description}</p>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-primary font-semibold">${caseItem.tag}</span>
+                            <a href="${caseItem.link}" target="_blank" class="text-text-light hover:text-primary transition">Ver no Instagram</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
         };
         
         const renderAppointmentPage = (treatmentId = null) => {
              const container = document.getElementById('appointment-content');
-             let selectedTreatment = treatments.find(t => t.id == treatmentId);
+             let selectedTreatment = allTreatments.find(t => t.id == treatmentId);
              
              container.innerHTML = `
                 <p class="text-center text-text-light mb-8">Preencha seus dados para gerar uma mensagem e inicie a conversa em nosso WhatsApp. Seus dados não ficam salvos no site.</p>
@@ -511,7 +671,7 @@
                     <input type="tel" id="phone" name="phone" placeholder="Telefone (WhatsApp)" required class="w-full p-3 bg-bg-light border border-gray-300 rounded focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50">
                     <select id="treatment-select" name="treatment" class="w-full p-3 bg-bg-light border border-gray-300 rounded focus:border-primary focus:outline-none appearance-none focus:ring-2 focus:ring-primary/50">
                         <option value="">Selecione um tratamento de interesse</option>
-                        ${treatments.map(t => `<option value="${t.name}" ${selectedTreatment && selectedTreatment.id === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
+                        ${allTreatments.map(t => `<option value="${t.name}" ${selectedTreatment && selectedTreatment.id === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
                     </select>
                     <button type="submit" class="btn w-full !text-lg mt-4 flex items-center justify-center gap-2">
                         ${whatsappIcon}
@@ -528,27 +688,18 @@
             if (mapInstance) {
                 mapInstance.remove();
             }
-
-            // ATENÇÃO: Endereços e coordenadas de exemplo. Substitua pelos reais.
-            const locations = [
-                { name: 'Clínica Cosmópolis', coords: [-22.6439, -47.1947], address: 'Rua Exemplo, 123 - Centro, Cosmópolis - SP' },
-                { name: 'Clínica Rio de Janeiro', coords: [-22.9068, -43.1729], address: 'Avenida Exemplo, 456 - Copacabana, Rio de Janeiro - RJ' }
-            ];
-
-            mapInstance = L.map('map');
+            
+            const location = { name: 'Clínica Cosmópolis', coords: [-22.6390, -47.1955], address: 'Rua Dr. Moacir do Amaral, nº 131, Jardim Bela Vista, Cosmópolis - SP' };
+            
+            mapInstance = L.map('map').setView(location.coords, 16);
+            
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(mapInstance);
 
-            const markers = [];
-            locations.forEach(loc => {
-                const marker = L.marker(loc.coords).addTo(mapInstance)
-                    .bindPopup(`<b>${loc.name}</b><br>${loc.address}`);
-                markers.push(marker);
-            });
-            
-            const group = new L.featureGroup(markers);
-            mapInstance.fitBounds(group.getBounds().pad(0.5));
+            L.marker(location.coords).addTo(mapInstance)
+                .bindPopup(`<b>${location.name}</b><br>${location.address}`)
+                .openPopup();
         };
         
         const handleAppointmentSubmit = (e) => {
